@@ -85,39 +85,14 @@ jobs:
           ALLOW_FAIL: ${{ matrix.allow_fail == true }}
         run: |
           set -euo pipefail
-
-          download_release_asset() {
-            local tag="$1"
-            local asset="$2"
-            local output="${3:-$2}"
-
-            local asset_url
-            asset_url=$(gh api "repos/${{ github.repository }}/releases" \
-              --jq "first(.[] | select(.tag_name == \"$tag\") | .assets[] | select(.name == \"$asset\") | .url)")
-
-            if [[ -z "$asset_url" || "$asset_url" == "null" ]]; then
-              echo "Error: Could not find asset '$asset' in release '$tag'" >&2
-              return 1
-            fi
-
-            curl -fsSL \
-              -H "Accept: application/octet-stream" \
-              -H "Authorization: Bearer $GH_TOKEN" \
-              -H "X-GitHub-Api-Version: 2022-11-28" \
-              "$asset_url" -o "$output"
-          }
-
-          # Stream and extract openwrt.tar.xz from openwrt-arm64
-          download_release_asset "openwrt-arm64" "openwrt.tar.xz" "-" | tar -xJ
-
+          gh release download openwrt-arm64 \
+            -R "${{ github.repository }}" \
+            --pattern "openwrt.tar.xz" \
+            --output - | tar -xJ
           git config --global user.email "refreshkernel@mail.com"
           git config --global user.name "Refresh Kernel"
           cd openwrt
-
-          # Download patches (works whether 'patch' is a draft or published release)
-          download_release_asset "patch" "rc.patch"
-          download_release_asset "patch" "kernel-6.18.patch"
-
+          gh release download patch -R "${{ github.repository }}"
           git pull -q
           git am rc.patch
           git apply kernel-6.18.patch
