@@ -170,6 +170,8 @@ jobs:
           merge-multiple: true
 
       - name: generate combined kernel patch
+        env:
+          GH_TOKEN: ${{ github.token }}
         id: gen_patch
         shell: bash
         run: |
