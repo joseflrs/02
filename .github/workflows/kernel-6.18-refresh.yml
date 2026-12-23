@@ -180,7 +180,7 @@ jobs:
           git config --global user.name "Refresh Kernel"
           git clone https://github.com/openwrt/openwrt.git
           cd openwrt
-          gh release download patch
+          gh release download patch -R "${{ github.repository }}"
           git pull -q
           git am rc.patch
 
