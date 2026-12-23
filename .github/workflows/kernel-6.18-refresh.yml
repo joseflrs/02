@@ -180,13 +180,18 @@ jobs:
           else
             patch_name="kernel-6.18.patch"
             commit_msg="kernel: refresh 6.18"
+            commit_description=""
           fi
 
           git add -A target/linux package/kernel/linux
-          git commit -s --cleanup=verbatim -m "${commit_msg}
           
-          ${commit_description}
-          "
+          if [[ -n "$commit_description" ]]; then
+            full_msg="$(printf '%s\n\n%s\n\n' "$commit_msg" "$commit_description")"
+          else
+            full_msg="$(printf '%s\n\n' "$commit_msg")"
+          fi
+          
+          git commit -s --cleanup=verbatim -m "$full_msg"
           
           git format-patch -1 HEAD --binary --stdout > "${GITHUB_WORKSPACE}/${patch_name}"
           test -s "${GITHUB_WORKSPACE}/${patch_name}"
