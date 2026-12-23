@@ -223,6 +223,7 @@ jobs:
             gh release upload "$TAG" "$PATCH_FILE" --clobber
           else
             gh release create "$TAG" "$PATCH_FILE" \
+              --draft \
               --target "${{ github.sha }}" \
               --title "Kernel 6.18 refreshed (${PATCH_FILE})" \
               --notes "Generated from workflow run ${GITHUB_RUN_ID}."
