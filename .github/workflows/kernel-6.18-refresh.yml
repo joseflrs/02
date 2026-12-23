@@ -183,7 +183,7 @@ jobs:
           fi
 
           git add -A target/linux package/kernel/linux
-          git commit -s -m "${commit_msg}
+          git commit -s --cleanup=verbatim -m "${commit_msg}
           
           ${commit_description}
           "
