@@ -86,7 +86,6 @@ jobs:
         run: |
           set -euo pipefail
           gh release download openwrt-arm64 \
-            --repo joseflrs/02 \
             --pattern "openwrt.tar.xz" \
             --output - | tar -xJ
           git config --global user.email "refreshkernel@mail.com"
