@@ -177,14 +177,13 @@ jobs:
             patch_name="kernel-6.18.${kver}.patch"
             commit_msg="kernel: Linux 6.18.${kver}"
             commit_description="Changelog: https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.${kver}"
-            empty_line="-"
           else
             patch_name="kernel-6.18.patch"
             commit_msg="kernel: refresh 6.18"
           fi
 
           git add -A target/linux package/kernel/linux
-          git commit -s -m "${commit_msg}" -m "${commit_description}" -m "${empty_line}"
+          git commit -s -m $'${commit_msg}\n\n${commit_description}'
           git format-patch -1 HEAD --binary --stdout > "${GITHUB_WORKSPACE}/${patch_name}"
           test -s "${GITHUB_WORKSPACE}/${patch_name}"
           echo "patch_name=${patch_name}" >> "$GITHUB_OUTPUT"
