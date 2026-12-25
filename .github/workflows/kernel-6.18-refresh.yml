@@ -184,7 +184,8 @@ jobs:
           fi
 
           git add -A target/linux package/kernel/linux
-          git commit -s -m "${commit_msg}" -m "${commit_description}" -m "${empty_line}"
+          git commit -s -m "${commit_msg}" -m "${commit_description}
+          ${empty_line}"
           git format-patch -1 HEAD --binary --stdout > "${GITHUB_WORKSPACE}/${patch_name}"
           test -s "${GITHUB_WORKSPACE}/${patch_name}"
           echo "patch_name=${patch_name}" >> "$GITHUB_OUTPUT"
